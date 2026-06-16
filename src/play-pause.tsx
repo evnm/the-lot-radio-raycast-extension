@@ -4,13 +4,13 @@ import { isPlaying, play } from "./api/play";
 import { STREAM_URL } from "./constants/constants";
 
 export default async function Command() {
-  const playing = await isPlaying(STREAM_URL);
-  const toast = await showToast({
-    style: Toast.Style.Animated,
-    title: playing ? "Stopping The Lot Radio audio stream" : "Opening The Lot Radio audio stream",
-  });
-
   try {
+    const playing = await isPlaying(STREAM_URL);
+    const toast = await showToast({
+      style: Toast.Style.Animated,
+      title: playing ? "Stopping The Lot Radio audio stream" : "Opening The Lot Radio audio stream",
+    });
+
     toast.title = await play(STREAM_URL);
     toast.style = Toast.Style.Success;
     await closeMainWindow({ clearRootSearch: true });
